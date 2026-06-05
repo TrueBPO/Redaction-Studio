@@ -1,0 +1,53 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222 47% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+    --primary: 221 83% 53%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 222 47% 11%;
+    --muted: 210 40% 96%;
+    --muted-foreground: 215 16% 47%;
+    --accent: 210 40% 96%;
+    --accent-foreground: 222 47% 11%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 221 83% 53%;
+    --radius: 0.5rem;
+  }
+}
+
+@layer base {
+  * { @apply border-border; }
+  body { @apply bg-background text-foreground; }
+}
+
+/* PDF viewer highlights */
+.hl { position: absolute; border-radius: 2px; cursor: pointer; transition: all 0.1s; }
+.hl.auto.pending   { background: rgba(234,179,8,.22); border: 2px solid #eab308; }
+.hl.auto.pending:hover { background: rgba(234,179,8,.38); }
+.hl.manual.pending { background: rgba(220,38,38,.18); border: 2px solid #dc2626; }
+.hl.manual.pending:hover { background: rgba(220,38,38,.32); }
+.hl.confirmed      { background: rgba(0,0,0,.92); border: 2px solid #000; }
+.hl.rejected       { background: rgba(148,163,184,.08); border: 2px dashed #94a3b8; opacity: .4; }
+.hl.selected       { outline: 3px solid #f59e0b; outline-offset: 2px; z-index: 10; }
+
+/* PDF wrap shadow */
+.pdf-wrap { position: relative; display: inline-block; box-shadow: 0 6px 24px rgba(0,0,0,.5); }
+.pdf-wrap canvas { display: block; }
+
+/* Scrollbar styling */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
